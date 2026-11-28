@@ -1,0 +1,20 @@
+{
+  "series": "ПОСЛЕДНИЙ РЕЙС НА СЕВЕР",
+  "narrator": {
+    "name": "Maksim - Deep Calm",
+    "voice_id": "e5A3tSm7sjA7Sbiz2Qac",
+    "chosen_by": "Claude по запросу пользователя, сравнение с Podcaster - Calm & Friendly",
+    "why": "мужской, средний возраст, московский акцент, стиль meditative, use case narrative_story",
+    "status": "выбран; генерация через API ждёт платного тарифа (free plan: HTTP 402 для библиотечных голосов)"
+  },
+  "alternative": {
+    "name": "Podcaster - Calm & Friendly",
+    "voice_id": "TOpPPdZFlJSA22SJ2wt2",
+    "why": "мужской, средний возраст, стандартный акцент, стиль calm, use case conversational"
+  },
+  "characters": {
+    "viktor": null,
+    "matvey": null,
+    "bandit": null
+  }
+}
