@@ -51,3 +51,7 @@ __pycache__/
 last-flight/series/out/
 last-flight/series/v3/
 last-flight/series/part1_anim/
+last-flight/old/out/
+last-flight/old/stt/
+last-flight/old/*.wav
+last-flight/old/part*_align.json
