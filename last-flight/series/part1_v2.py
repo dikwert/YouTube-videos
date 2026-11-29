@@ -312,7 +312,7 @@ def top_view_tracks():
 def choice_v2():
     return (night(59, moon=False, snow=60) + hero(540, 500, 1.5, 'smile')
             + '<rect x="60" y="1100" width="960" height="330" rx="34" fill="#000" opacity="0.6"/>'
-            + '<text x="540" y="1200" text-anchor="middle" font-size="64" fill="#fff">ЧТО ДЕЛАЕШЬ? ПИШИ 1 ИЛИ 2</text>'
+            + '<text x="540" y="1200" text-anchor="middle" font-size="50" fill="#fff">ЧТО ДЕЛАЕШЬ? ПИШИ 1 ИЛИ 2</text>'
             + '<rect x="120" y="1230" width="840" height="100" rx="24" fill="#1f63d8" stroke="' + INK + '" stroke-width="8"/>'
             + '<text x="540" y="1298" text-anchor="middle" font-size="50" fill="#fff">1 · ОТДАТЬ ЯЩИК</text>'
             + '<rect x="120" y="1350" width="840" height="100" rx="24" fill="#d92d20" stroke="' + INK + '" stroke-width="8"/>'
