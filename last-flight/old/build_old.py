@@ -194,6 +194,16 @@ def scene(name, params, t):
 
 # ---------- сборка ----------
 
+BLACK_SVG = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
+             '<rect width="%d" height="%d" fill="#000"/></svg>' % (W, H))
+
+
+def breathe(body, t):
+    """Общее движение кадра: медленное «дыхание» камеры, масштаб 1.02–1.04 с периодом 9 с (кадр не замирает)."""
+    sc = 1.03 + 0.01 * math.sin(2 * math.pi * t / 9.0)
+    return f'<g transform="translate(540 960) scale({sc:.4f}) translate(-540 -960)">{body}</g>'
+
+
 def find_line(lines, sub, pre, start_from):
     for i in range(start_from, len(lines)):
         ln = lines[i]
@@ -289,7 +299,8 @@ def render_part(part):
         b = beat_at(beats, t)
         body = scene(b['name'], b['params'], max(0.0, t - b['start']))
         sp = pdir / 'svg' / f'f_{f:05d}.svg'
-        sp.write_text(ap.make_svg(body), encoding='utf-8')
+        svg = BLACK_SVG if b['name'] == 'blackout' else ap.make_svg(breathe(body, t))
+        sp.write_text(svg, encoding='utf-8')
         manifest.append({'svg': str(sp.resolve()), 'png': str((pdir / 'png' / f'f_{f:05d}.png').resolve()), 'transparent': False})
     # субтитры: по строкам
     sub_items = []
