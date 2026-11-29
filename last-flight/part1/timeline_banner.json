@@ -1,0 +1,13 @@
+{
+ "part": 1,
+ "source_prefix": "c6cf3444",
+ "source_duration": 43.807,
+ "pre_speech_end": 29.891,
+ "pad_to_banner": 0.109,
+ "banner": {
+  "start": 30.0,
+  "end": 35.033
+ },
+ "post_start": 35.033,
+ "duration": 48.637
+}

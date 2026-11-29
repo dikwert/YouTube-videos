@@ -1,0 +1,13 @@
+{
+ "part": 3,
+ "source_prefix": "caa9e790",
+ "source_duration": 38.113,
+ "pre_speech_end": 27.702,
+ "pad_to_banner": 2.298,
+ "banner": {
+  "start": 30.0,
+  "end": 35.033
+ },
+ "post_start": 35.033,
+ "duration": 44.908
+}
