@@ -47,3 +47,4 @@ last-flight/series/svg/
 last-flight/series/png/
 last-flight/series/svg_v2/
 last-flight/series/png_v2/
+__pycache__/
