@@ -1,0 +1,241 @@
+{
+ "part": 1,
+ "voice": "JBFqnCBsd6RMkjVDRZzb",
+ "duration": 62.928,
+ "pre_end": 29.3,
+ "banner": {
+  "start": 30.0,
+  "end": 35.033,
+  "asset": "last-flight/assets/buba_banner_alpha.webm"
+ },
+ "blocks": [
+  {
+   "text": "Нас нашли",
+   "start": 0.03,
+   "end": 0.54,
+   "red": false
+  },
+  {
+   "text": "через два часа.",
+   "start": 0.593,
+   "end": 1.82,
+   "red": false
+  },
+  {
+   "text": "Но это были",
+   "start": 2.282,
+   "end": 3.002,
+   "red": false
+  },
+  {
+   "text": "не спасатели.",
+   "start": 3.055,
+   "end": 4.362,
+   "red": true
+  },
+  {
+   "text": "За шесть часов",
+   "start": 4.823,
+   "end": 5.623,
+   "red": false
+  },
+  {
+   "text": "до этого.",
+   "start": 5.703,
+   "end": 6.343,
+   "red": false
+  },
+  {
+   "text": "Вертолёт на север.",
+   "start": 6.805,
+   "end": 8.005,
+   "red": false
+  },
+  {
+   "text": "Пилот Виктор.",
+   "start": 8.527,
+   "end": 9.647,
+   "red": false
+  },
+  {
+   "text": "И я — Аня.",
+   "start": 10.109,
+   "end": 11.389,
+   "red": false
+  },
+  {
+   "text": "Последний рейс",
+   "start": 11.91,
+   "end": 12.79,
+   "red": false
+  },
+  {
+   "text": "перед снежной бурей.",
+   "start": 12.843,
+   "end": 14.07,
+   "red": false
+  },
+  {
+   "text": "Внизу — только тайга.",
+   "start": 14.532,
+   "end": 15.972,
+   "red": false
+  },
+  {
+   "text": "На сотни километров.",
+   "start": 16.494,
+   "end": 17.854,
+   "red": false
+  },
+  {
+   "text": "Под сиденьем —",
+   "start": 18.315,
+   "end": 19.195,
+   "red": false
+  },
+  {
+   "text": "железный ящик.",
+   "start": 19.248,
+   "end": 20.235,
+   "red": false
+  },
+  {
+   "text": "«Приборы для станции», —",
+   "start": 20.697,
+   "end": 22.297,
+   "red": false
+  },
+  {
+   "text": "сказал Виктор.",
+   "start": 22.354,
+   "end": 23.097,
+   "red": false
+  },
+  {
+   "text": "Двигатель кашлянул.",
+   "start": 23.589,
+   "end": 24.717,
+   "red": false
+  },
+  {
+   "text": "Потом ещё раз.",
+   "start": 25.239,
+   "end": 26.359,
+   "red": false
+  },
+  {
+   "text": "Потом — тишина.",
+   "start": 26.82,
+   "end": 27.7,
+   "red": false
+  },
+  {
+   "text": "Держись!",
+   "start": 28.252,
+   "end": 29.3,
+   "red": false
+  },
+  {
+   "text": "Я очнулась в снегу.",
+   "start": 35.383,
+   "end": 36.663,
+   "red": false
+  },
+  {
+   "text": "Вертолёт лежал",
+   "start": 37.073,
+   "end": 37.873,
+   "red": false
+  },
+  {
+   "text": "на боку.",
+   "start": 37.926,
+   "end": 38.513,
+   "red": false
+  },
+  {
+   "text": "Виктор живой.",
+   "start": 38.923,
+   "end": 40.283,
+   "red": false
+  },
+  {
+   "text": "Но ноги зажаты.",
+   "start": 40.633,
+   "end": 41.993,
+   "red": false
+  },
+  {
+   "text": "Рация молчит.",
+   "start": 42.343,
+   "end": 44.103,
+   "red": false
+  },
+  {
+   "text": "Минус тридцать.",
+   "start": 44.453,
+   "end": 45.493,
+   "red": false
+  },
+  {
+   "text": "Я развела костёр.",
+   "start": 45.903,
+   "end": 47.183,
+   "red": false
+  },
+  {
+   "text": "И тогда увидела",
+   "start": 47.533,
+   "end": 48.493,
+   "red": false
+  },
+  {
+   "text": "свет фонаря.",
+   "start": 48.541,
+   "end": 49.453,
+   "red": false
+  },
+  {
+   "text": "Между деревьями.",
+   "start": 49.803,
+   "end": 51.883,
+   "red": false
+  },
+  {
+   "text": "Мы здесь! Помогите!",
+   "start": 52.263,
+   "end": 54.204,
+   "red": false
+  },
+  {
+   "text": "Свет остановился.",
+   "start": 54.554,
+   "end": 56.474,
+   "red": false
+  },
+  {
+   "text": "И погас.",
+   "start": 56.854,
+   "end": 59.024,
+   "red": false
+  },
+  {
+   "text": "А за спиной",
+   "start": 59.374,
+   "end": 59.934,
+   "red": false
+  },
+  {
+   "text": "кто-то прошептал:",
+   "start": 59.974,
+   "end": 61.054,
+   "red": false
+  },
+  {
+   "text": "«Тихо».",
+   "start": 61.434,
+   "end": 62.018,
+   "red": true
+  }
+ ]
+}
