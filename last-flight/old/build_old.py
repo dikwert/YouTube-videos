@@ -28,6 +28,8 @@ SCR = Path('/tmp/claude-0/-home-user-YouTube-videos/9c5669ff-1d27-5adb-98e6-2295
 OUT = Path('last-flight/old/out')
 OUT.mkdir(parents=True, exist_ok=True)
 MARK = '— 30 сек: БУБА —'
+LIGHT_OFF = 0.05  # свет гаснет через 0.05 с после последнего слова части
+LOUD = 'loudnorm=I=-16:TP=-1.5:LRA=11'  # громкость −16 LUFS, пик не выше −1.5 dBTP
 DANGER = {1: ['не спасатели', 'тихо'], 2: ['золото', 'темно'], 3: ['отдай золото'],
           4: ['выстрел', 'исчез'], 5: ['утонуло', 'погас']}
 
@@ -40,8 +42,7 @@ PLAN = {
         'post': [('Я очнулась', 'street_old', {}), ('Виктор живой', 'legs', {}), ('Рация молчит', 'radio', {}),
                  ('Минус тридцать', 'thermo', {}), ('Я развела костёр', 'campfire_plain', {}),
                  ('Между деревьями', 'lantern', {}), ('Мы здесь', 'anya_shout', {}),
-                 ('Свет остановился', 'lantern', {}), ('И погас', 'dark', {}), ('А за спиной', 'bandits', {}),
-                 ('Тихо', 'bandits', {})]},
+                 ('Свет остановился', 'lantern', {}), ('И погас', 'dark', {}), ('А за спиной', 'bandits', {})]},
     2: {'pre': [('Прошлый раз: крушение', 'street_old', {}), ('Я обернулась', 'matvey', {'mouth': 'calm'}),
                 ('Не кричи, дочка', 'matvey', {'mouth': 'talk'}), ('Я посмотрела', 'viktor', {}),
                 ('Он отвёл глаза', 'viktor', {})],
@@ -125,7 +126,7 @@ def scene(name, params, t):
     if name == 'dawn_heli':
         return os_.dawn_heli_scene(t)
     if name == 'crate':
-        return ap.crate_scene(t)
+        return os_.crate_scene(t)
     if name == 'cabin_smoke':
         return os_.cabin_smoke_scene(t)
     if name == 'cabin_flicker':
@@ -183,9 +184,11 @@ def scene(name, params, t):
     if name == 'chase':
         return os_.chase_scene(t)
     if name == 'dark':
-        return ap.dark_scene(t)
+        return os_.dark_scene(t)
     if name == 'banner':
-        return ap.banner_scene(t)
+        return os_.banner_scene(t)
+    if name == 'blackout':
+        return os_.blackout(t)
     raise KeyError(name)
 
 
@@ -228,8 +231,13 @@ def make_beats(part, align):
     base = BANNER_AT + BANNER_DUR
     for k, (i, name, params) in enumerate(idxs):
         start = base if k == 0 else max(base, lines[i]['start'] - 0.12)
-        end = align['duration'] if k == len(idxs) - 1 else lines[idxs[k + 1][0]]['start'] - 0.12
+        if k == len(idxs) - 1:
+            end = lines[-1]['end'] + LIGHT_OFF  # последняя отмеченная сцена держит хвост части
+        else:
+            end = lines[idxs[k + 1][0]]['start'] - 0.12
         beats.append({'start': start, 'end': max(end, start + 0.2), 'name': name, 'params': params})
+    # концовка: свет гаснет на последнем слове, затем чернота 0.3–0.5 с до конца видео
+    beats.append({'start': lines[-1]['end'] + LIGHT_OFF, 'end': align['duration'], 'name': 'blackout', 'params': {}})
     return beats
 
 
@@ -250,6 +258,20 @@ def subtitle_svg(text, danger):
         parts.append((w, kind))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
             f'{v1.defs()}{v1.subtitle(parts) if parts else ""}</svg>')
+
+
+def loudnorm(path):
+    """Громкость как у коротких роликов: два прохода loudnorm, видео не перекодируется."""
+    meas = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(path), '-vn',
+                           '-af', LOUD + ':print_format=json', '-f', 'null', '-'],
+                          capture_output=True, text=True, check=True).stderr
+    j = json.loads(meas[meas.rfind('{'):meas.rfind('}') + 1])
+    af = (f"{LOUD}:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
+          f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+    tmp = path.with_name(path.stem + '_norm.mp4')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(path), '-map', '0:v', '-map', '0:a', '-c:v', 'copy',
+                    '-af', af, '-c:a', 'aac', '-b:a', '192k', str(tmp)], check=True)
+    tmp.replace(path)
 
 
 def render_part(part):
@@ -310,6 +332,7 @@ def render_part(part):
                     '-i', f'last-flight/old/part{part}_voice.wav', '-filter_complex',
                     '[0:v][1:v]overlay=format=auto,format=yuv420p[v]', '-map', '[v]', '-map', '2:a', '-c:v', 'libx264',
                     '-preset', 'medium', '-crf', '17', '-c:a', 'aac', '-b:a', '192k', '-shortest', str(out)], check=True)
+    loudnorm(out)
     print(f'часть {part}: готово {out}, кадров {nframes}, битов {len(beats)}', flush=True)
 
 

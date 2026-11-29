@@ -107,7 +107,8 @@ def main():
         post_from = max(0.0, t_start_post - PRE_PAD)
         post_pcm = pcm[int(round(post_from * SR)):]
         post_start_out = BANNER_AT + BANNER_DUR + POST_LEAD
-        total = post_start_out + len(post_pcm) / SR + 0.5
+        # конец видео: 0.5 с после последнего слова части (там свет гаснет и идёт чернота)
+        total = post_start_out + (post[-1][2] - post_from) + 0.5
         N = int(round(total * SR))
         out = np.zeros(N)
         out[:len(pre_pcm)] += pre_pcm

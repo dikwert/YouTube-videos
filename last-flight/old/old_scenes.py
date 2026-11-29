@@ -283,8 +283,10 @@ def window_beam_scene(t):
 
 
 def cabin_flicker_scene(t):
-    flick = 0.5 + 0.5 * math.sin(2 * math.pi * t / 0.18) if t < 0.9 else 0.0
-    g = [ap.cabin_scene(t), f'<rect width="1080" height="1920" fill="#000" opacity="{max(0.0, 1 - flick) * 0.5 + (0.6 if t > 0.9 else 0):.2f}"/>']
+    # свет мигает и гаснет: провал яркости не длиннее полупериода (≈0.09 с), сплошной черноты нет
+    flick = 0.5 + 0.5 * math.sin(2 * math.pi * t / 0.18)
+    amp = min(0.55, 0.2 + 0.35 * t / 1.2)
+    g = [ap.cabin_scene(t), f'<rect width="1080" height="1920" fill="#000" opacity="{(1 - flick) * amp:.2f}"/>']
     return ''.join(g)
 
 
@@ -295,7 +297,40 @@ def cabin_smoke_scene(t):
 
 
 def dark_scene(t):
-    return ap.dark_scene(t)
+    # свет погас, ночь за окном видна: тёмно-синий кадр со снегом (не чёрный)
+    fade = max(0.0, 1 - t / 0.4)
+    g = ['<rect width="1080" height="1920" fill="#132440"/>',
+         f'<circle cx="540" cy="960" r="260" fill="url(#glow)" opacity="{0.6 * fade:.2f}"/>',
+         a3.snowfall(t, n=150, seed=29, speed=200, wind=30)]
+    return ''.join(g)
+
+
+def banner_scene(t):
+    # стоп-кадр баннера: окно, мерцание и снег продолжают двигаться, баннер чуть покачивается
+    sc = a3.spring(t, 0.0)
+    bob = 5 * math.sin(2 * math.pi * t / 1.6)
+    banner = f'<image href="{ap.BANNER}" x="90" y="700" width="900" height="357"/>'
+    banner_g = (f'<g transform="translate(0 {bob:.1f}) translate(540 878) scale({sc:.3f}) translate(-540 -878)">'
+                f'{banner}</g>')
+    return (ap.window_red_scene(t) + '<rect width="1080" height="1920" fill="#000" opacity="0.45"/>'
+            + a3.snowfall(t, n=160, seed=31, speed=260, wind=40) + banner_g)
+
+
+def crate_scene(t):
+    # ящик под сиденьем: пульсирующий красный свет, покачивание и снег, чтобы кадр не замирал
+    glow = 0.5 + 0.5 * math.sin(2 * math.pi * t / 1.6)
+    bob = 6 * math.sin(2 * math.pi * t / 1.3)
+    body = ['<rect width="1080" height="1920" fill="#0b1626"/>',
+            f'<circle cx="540" cy="1040" r="520" fill="url(#redglow)" opacity="{0.4 + 0.5 * glow:.2f}"/>',
+            f'<g transform="translate(0 {bob:.1f}) translate(540 960) scale(2.0) translate(-540 -1040)">'
+            + v1.crate(540, 1040) + '</g>',
+            a3.snowfall(t, n=120, seed=41, speed=240, wind=40)]
+    return ap.wrap(''.join(body), t)
+
+
+def blackout(t):
+    # свет погас: чистая чернота 0.3–0.5 с в конце части
+    return '<rect width="1080" height="1920" fill="#000"/>'
 
 
 def ice_crack_scene(t):
