@@ -44,8 +44,9 @@ PLAN = {
                  ('Между деревьями', 'lantern', {}), ('Мы здесь', 'anya_shout', {}),
                  ('Свет остановился', 'lantern', {}), ('И погас', 'dark', {}), ('А за спиной', 'bandits', {})]},
     2: {'pre': [('Прошлый раз: крушение', 'street_old', {}), ('Я обернулась', 'matvey', {'mouth': 'calm'}),
-                ('Не кричи, дочка', 'matvey', {'mouth': 'talk'}), ('Я посмотрела', 'viktor', {}),
-                ('Он отвёл глаза', 'viktor', {})],
+                ('Не кричи, дочка', 'matvey', {'mouth': 'talk'}), ('Его звали', 'matvey', {'mouth': 'calm'}),
+                ('С фонарём', 'window_beam', {}),
+                ('Им нужен', 'bandit_shout', {}), ('Я посмотрела', 'viktor', {})],
         'post': [('Я открыла ящик', 'gold', {}), ('Ты вёз золото', 'viktor', {}),
                  ('Вдали загудел мотор', 'headlights', {}), ('Гасите костёр', 'campfire_plain', {}),
                  ('И стало темно', 'dark', {})]},
@@ -90,7 +91,9 @@ def campfire_plain(t):
 
 
 def matvey_room(t, mouth='calm'):
-    body = [a3.log_wall('#5a3a20'), '<circle cx="150" cy="620" r="760" fill="url(#warm)"/>',
+    # свет лампы мерцает двумя тонами (0.9 и 0.37 с), комната не замирает
+    glow = 0.9 + 0.06 * math.sin(2 * math.pi * t / 0.9) + 0.04 * math.sin(2 * math.pi * t / 0.37)
+    body = [a3.log_wall('#5a3a20'), f'<circle cx="150" cy="620" r="760" fill="url(#warm)" opacity="{glow:.3f}"/>',
             a3.window(640, 180, 340, 360, t, seed=23), os_.matvey(540, 760, 2.05, t, mouth)]
     return os_.wrap(''.join(body), t)
 
