@@ -213,6 +213,8 @@ def breathe(body, t):
             f'{body}</g>')
 
 
+# тёмные сцены: зерно сильнее (иначе после сжатия кадры почти не отличаются)
+DARK_BOOST = {'tunnel', 'trapdoor', 'shot', 'river', 'ice_crack', 'splash', 'hand_water', 'hood', 'chase'}
 GRAIN = Path('last-flight/old/out/grain.png')  # плёночное зерно, создаётся один раз (out/ не в git)
 
 
@@ -223,13 +225,13 @@ def ensure_grain():
         Image.fromarray(rng.normal(128, 25, size=(960, 540)).clip(0, 255).astype(np.uint8)).save(GRAIN)
 
 
-def grain(f):
+def grain(f, strength=0.5):
     """Плёночное зерно поверх кадра (мягкий свет, 35%): шаблон сдвигается каждый кадр, кадр не замирает."""
     dx, dy = (f * 97) % 540, (f * 151) % 960
     return (f'<defs><pattern id="grainpat" patternUnits="userSpaceOnUse" width="540" height="960" '
             f'patternTransform="translate({dx} {dy})"><image href="file://{GRAIN.resolve()}" width="540" height="960"/>'
             f'</pattern></defs><rect width="{W}" height="{H}" fill="url(#grainpat)" '
-            f'style="mix-blend-mode:soft-light" opacity="0.35"/>')
+            f'style="mix-blend-mode:soft-light" opacity="{strength}"/>')
 
 
 def find_line(lines, sub, pre, start_from):
@@ -328,7 +330,8 @@ def render_part(part):
         b = beat_at(beats, t)
         body = scene(b['name'], b['params'], max(0.0, t - b['start']))
         sp = pdir / 'svg' / f'f_{f:05d}.svg'
-        svg = BLACK_SVG if b['name'] == 'blackout' else ap.make_svg(breathe(body, t) + grain(f))
+        strength = 0.8 if b['name'] in DARK_BOOST else 0.5
+        svg = BLACK_SVG if b['name'] == 'blackout' else ap.make_svg(breathe(body, t) + grain(f, strength))
         sp.write_text(svg, encoding='utf-8')
         manifest.append({'svg': str(sp.resolve()), 'png': str((pdir / 'png' / f'f_{f:05d}.png').resolve()), 'transparent': False})
     # субтитры: по строкам
@@ -365,13 +368,13 @@ def render_part(part):
     # кадры -> видео, наложение субтитров, голос
     vid = pdir / 'video_nosub.mp4'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', str(pdir / 'png' / 'f_%05d.png'),
-                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', str(FPS), str(vid)],
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-tune', 'grain', '-pix_fmt', 'yuv420p', '-r', str(FPS), str(vid)],
                    check=True)
     out = OUT / f'part{part}.mp4'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(vid), '-i', str(track),
                     '-i', f'last-flight/old/part{part}_voice.wav', '-filter_complex',
                     '[0:v][1:v]overlay=format=auto,format=yuv420p[v]', '-map', '[v]', '-map', '2:a', '-c:v', 'libx264',
-                    '-preset', 'medium', '-crf', '17', '-c:a', 'aac', '-b:a', '192k', '-shortest', str(out)], check=True)
+                    '-preset', 'medium', '-crf', '26', '-tune', 'grain', '-c:a', 'aac', '-b:a', '192k', '-shortest', str(out)], check=True)
     loudnorm(out)
     # кадры части больше не нужны: удаляем сразу, чтобы не забить диск сессии (≈6 ГБ на часть)
     for d in ('svg', 'png', 'sub'):
