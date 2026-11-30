@@ -122,7 +122,7 @@ def scene(name, params, t):
     if name == 'cabin':
         return ap.cabin_scene(t)
     if name == 'viktor':
-        return ap.vitya_scene(t)
+        return os_.viktor_scene(t)
     if name == 'dawn_heli':
         return os_.dawn_heli_scene(t)
     if name == 'crate':
@@ -199,9 +199,11 @@ BLACK_SVG = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" 
 
 
 def breathe(body, t):
-    """Общее движение кадра: медленное «дыхание» камеры, масштаб 1.02–1.04 с периодом 9 с (кадр не замирает)."""
-    sc = 1.03 + 0.01 * math.sin(2 * math.pi * t / 9.0)
-    return f'<g transform="translate(540 960) scale({sc:.4f}) translate(-540 -960)">{body}</g>'
+    """Общее движение кадра: покачивание камеры ±6 и ±4 px (периоды 2.7 и 2.1 с), масштаб 1.02 прячет края."""
+    dx = 6 * math.sin(2 * math.pi * t / 2.7)
+    dy = 4 * math.sin(2 * math.pi * t / 2.1 + 1.0)
+    return (f'<g transform="translate({540 + dx:.2f} {960 + dy:.2f}) scale(1.02) translate(-540 -960)">'
+            f'{body}</g>')
 
 
 def find_line(lines, sub, pre, start_from):

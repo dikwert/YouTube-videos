@@ -328,6 +328,11 @@ def crate_scene(t):
     return ap.wrap(''.join(body), t)
 
 
+def viktor_scene(t):
+    # портрет пилота: снег продолжает падать, кадр не замирает
+    return ap.vitya_scene(t) + a3.snowfall(t, n=160, seed=13, speed=260, wind=40)
+
+
 def blackout(t):
     # свет погас: чистая чернота 0.3–0.5 с в конце части
     return '<rect width="1080" height="1920" fill="#000"/>'
