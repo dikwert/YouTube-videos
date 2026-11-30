@@ -282,7 +282,7 @@ export function buildTown(scene: THREE.Scene) {
   const roofs = ['#a24a30', '#8f3f2a', '#6a3f2e', '#9c5b38'];
   for (const side of [-1, 1]) {
     for (let k = 0; k < 6; k++) {
-      const z = -36 + k * 10.5 + (r() - 0.5) * 2;
+      const z = -40 + k * 10.5 + (r() - 0.5) * 2;
       houseDefs.push({
         x: side * (19 + r() * 4), z, w: 6.4 + r() * 1.6, h: 7 + r() * 3, d: 7.2,
         wall: walls[Math.floor(r() * walls.length)], roof: roofs[Math.floor(r() * roofs.length)],
@@ -341,9 +341,10 @@ export function buildTown(scene: THREE.Scene) {
   group.add(bakerySign);
 
   // clock tower in the back of the square
-  const towerX = 0, towerZ = -30;
+  const towerX = 0, towerZ = -62;
   const tower = new THREE.Group();
   tower.position.set(towerX, 0, towerZ);
+  tower.scale.setScalar(1.7);
   group.add(tower);
   const shaft = new THREE.Mesh(new THREE.BoxGeometry(7, 26, 7), toon('#ffffff', wallTexture('#e9dcc0', 2, 6, 91, false, false)));
   shaft.position.y = 13;
@@ -359,7 +360,7 @@ export function buildTown(scene: THREE.Scene) {
   tower.add(spire);
   edges(spire, 30);
   const faceZ = 3.56;
-  const face = new THREE.Mesh(new THREE.CircleGeometry(2.2, 64), new THREE.MeshBasicMaterial({map: clockFaceTexture()}));
+  const face = new THREE.Mesh(new THREE.CircleGeometry(2.4, 64), new THREE.MeshBasicMaterial({map: clockFaceTexture()}));
   face.position.set(0, 18, faceZ);
   tower.add(face);
   const rimRing = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.14, 8, 64), new THREE.MeshBasicMaterial({color: 0x1b1416}));

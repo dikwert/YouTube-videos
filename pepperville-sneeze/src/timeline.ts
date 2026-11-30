@@ -51,6 +51,7 @@ export type Shot = {
   sun?: boolean;
   spots?: boolean;
   cover?: boolean;
+  tower?: boolean; // show the clock tower backdrop (needed for the clock story beats)
 };
 
 const F = (eyes: Face['eyes'], mouth: Face['mouth'], brow: Face['brow'] = 'normal'): Face => ({eyes, mouth, brow});
@@ -60,9 +61,9 @@ const ARMS_DOWN: [number, number, number, number] = [8, 6, -8, -6];
 export const SHOTS: Shot[] = [
   // 1. HOOK: clock tower close-up at 11:59
   {id: 'hook-clock', a: 0, b: 2.1, era: 'new',
-    cam: [cam([0.6, 16.9, -13], [0, 17, -26], 28), cam([0, 16.5, -16.5], [0, 17, -26], 26)]},
+    tower: true, cam: [cam([0.6, 28.8, -40], [0, 28.8, -56], 34), cam([0, 28.5, -43], [0, 28.8, -56], 32)]},
   // 2. The whole town frozen, staring at Gary
-  {id: 'square-frozen', a: 2.1, b: 4.45, era: 'new', crowd: 'frozen',
+  {id: 'square-frozen', a: 2.1, b: 4.45, tower: true, era: 'new', crowd: 'frozen',
     cam: [cam([0, 3.2, 17], [0, 2.7, 0], 46), cam([0.6, 3.0, 14], [0, 2.4, 0], 44)],
     gary: {x: 0, z: 0, a: ARMS_DOWN, face: F('wide', 'flat', 'worried')},
     mayor: {x: 3.4, z: 1.6, a: [12, 8, -12, -8], face: F('open', 'flat'), prop: 'bell'}},
@@ -109,39 +110,39 @@ export const SHOTS: Shot[] = [
     cam: [cam([0, 1.5, 6], [0, 1.3, 0], 34), cam([0.3, 1.5, 5.4], [0, 1.3, 0], 34)],
     gary: {x: 0, z: 0, a: [75, -8, -75, 8], face: F('wide', 'wobbly', 'worried')}},
   // 12. 11:55 - Gary sniffs a whole jar of pepper
-  {id: 'pepper-jar', a: 25.15, b: 27.6, era: 'new',
+  {id: 'pepper-jar', a: 25.15, b: 27.6, tower: true, era: 'new',
     cam: [cam([0, 2.4, 7], [0, 1.6, 0], 40), cam([0, 1.9, 6], [0, 1.5, 0], 40)],
     gary: {x: 0, z: 0, a: [8, 10, 130, -150], face: F('water', 'wobbly', 'worried'), prop: 'jar'}},
   // 13. Nothing. Eyes watering
-  {id: 'nothing', a: 27.6, b: 30.0, era: 'new',
+  {id: 'nothing', a: 27.6, b: 30.0, tower: true, era: 'new',
     cam: [cam([0, 1.6, 2.6], [0, 1.55, 0], 30), cam([0, 1.6, 2.2], [0, 1.55, 0], 30)],
     gary: {x: 0, z: 0, a: ARMS_DOWN, face: F('water', 'wobbly', 'sad')}},
   // 14. 11:57 - Grandma's feather arrives
-  {id: 'feather-arrives', a: 30.0, b: 32.2, era: 'new',
+  {id: 'feather-arrives', a: 30.0, b: 32.2, tower: true, era: 'new',
     cam: [cam([2.2, 1.6, 9], [0.6, 1.4, 0], 40), cam([2.0, 1.6, 8.5], [0.6, 1.4, 0], 40)],
     granny: {x: 1.6, z: 3.4, a: [110, -60, 20, -40], face: F('open', 'smirk'), prop: 'feather'},
     gary: {x: 0, z: 0, a: ARMS_DOWN, face: F('squint', 'flat', 'worried')}},
   // 15. The tickle, close-up
-  {id: 'feather-tickle', a: 32.2, b: 34.3, era: 'new',
+  {id: 'feather-tickle', a: 32.2, b: 34.3, tower: true, era: 'new',
     cam: [cam([0, 1.7, 2.4], [0, 1.6, 0], 28), cam([0, 1.7, 2.0], [0, 1.6, 0], 28)],
     granny: {x: 0.9, z: 1.0, a: [105, -40, 20, -30], face: F('open', 'smirk'), prop: 'feather'},
     gary: {x: 0, z: 0, a: ARMS_DOWN, face: F('squint', 'o', 'worried'), tilt: -6}},
   // 16. 11:58 - Gary stares at the sun, eyes become spirals
-  {id: 'sun-stare', a: 34.3, b: 37.0, era: 'new', sun: true,
+  {id: 'sun-stare', a: 34.3, b: 37.0, tower: true, era: 'new', sun: true,
     cam: [cam([0, 0.9, 6], [0, 2.8, 0], 42), cam([0, 0.9, 5.6], [0, 3.0, 0], 42)],
     gary: {x: 0, z: 0, a: [160, 20, -160, -20], face: F('spiral', 'o', 'raised')}},
   // 17. He just sees spots
-  {id: 'spots', a: 37.0, b: 39.25, era: 'new', spots: true,
+  {id: 'spots', a: 37.0, b: 39.25, tower: true, era: 'new', spots: true,
     cam: [cam([0, 1.6, 3], [0, 1.5, 0], 36), cam([0, 1.6, 2.7], [0, 1.5, 0], 36)],
     gary: {x: 0, z: 0, a: [150, 20, -150, -20], face: F('spiral', 'o', 'raised')}},
   // 18. 11:59 - the whole town watches Gary, the mayor raises the bell
-  {id: 'watching', a: 39.25, b: 43.3, era: 'new', crowd: 'frozen',
+  {id: 'watching', a: 39.25, b: 43.3, tower: true, era: 'new', crowd: 'frozen',
     cam: [cam([-10, 4, 16], [0, 2.2, 0], 44), cam([10, 4, 16], [0, 2.2, 0], 44)],
     mayor: {x: 3.2, z: 1.5, a: [165, -10, -20, -6], face: F('wide', 'o', 'raised'), prop: 'bell'},
     gary: {x: 0, z: 0, a: ARMS_DOWN, face: F('water', 'wobbly', 'worried')}},
   // 19. A cat walks by
   {id: 'cat-walks', a: 43.3, b: 46.9, era: 'new', cat: true,
-    cam: [cam([0, 1.2, 8], [0, 1, 2], 40), cam([0, 1.2, 8], [1.5, 1, 2], 40)],
+    cam: [cam([0, 1.6, 12], [0, 1.2, 1], 44), cam([0, 1.6, 11], [0, 1.2, 1], 44)],
     gary: {x: 0, z: 0, a: ARMS_DOWN, face: F('squint', 'flat', 'worried')}},
   // 20. AH... AH...
   {id: 'ah-ah', a: 46.9, b: 47.9, era: 'new',
@@ -163,11 +164,11 @@ export const SHOTS: Shot[] = [
     gary: {x: 0, z: 0, a: [150, -60, -150, 60], face: F('shut', 'sneeze', 'normal'), sneezeAt: 52.6, tilt: -10},
     kicks: [52.6, 52.8, 53.2]},
   // 24. The clock tower, the hands settle on 11:59
-  {id: 'clock-spins-back', a: 54.2, b: 56.7, era: 'new', hats: true,
-    cam: [cam([0, 4, 6], [0, 14, -25], 44), cam([0, 5, 4], [0, 15, -27], 40)],
+  {id: 'clock-spins-back', a: 54.2, b: 56.7, tower: true, era: 'new', hats: true,
+    cam: [cam([0, 24, -36], [0, 28.8, -62], 40), cam([0, 25, -33], [0, 28.8, -62], 38)],
     mayor: {x: 3.2, z: 1.5, a: [40, -10, -20, -6], face: F('shut', 'sigh', 'sad'), prop: 'bell'}},
   // 25. Mayor, bell raised again
-  {id: 'mayor-again', a: 56.7, b: 59.5, era: 'new',
+  {id: 'mayor-again', a: 56.7, b: 59.5, tower: true, era: 'new',
     cam: [cam([3, 2.4, 8], [3, 2, 1.5], 36), cam([3, 2.4, 7.6], [3, 2, 1.5], 36)],
     mayor: {x: 3.2, z: 1.5, a: [150, -10, -20, -6], face: F('wide', 'frown', 'angry'), prop: 'bell'}},
   // 26. Final sign, Gary smiling guiltily

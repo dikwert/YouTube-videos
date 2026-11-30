@@ -123,7 +123,7 @@ export function createEngine(canvas: HTMLCanvasElement) {
   const crowd = CROWD_BASE.map(() => makeActor(scene));
   const crowdPos = CROWD_BASE.map((_, i) => {
     const ang = -2.7 + (i * 5.4) / 11;
-    return [Math.sin(ang) * (7 + (i % 3) * 0.8), Math.cos(ang) * (7.5 + (i % 2) * 0.9)] as [number, number];
+    return [Math.sin(ang) * (5.2 + (i % 3) * 0.6), Math.cos(ang) * (5.6 + (i % 2) * 0.7)] as [number, number];
   });
 
   const cat = makeTexturedPlane(scene, 512, 320, 2.6, 1.6);
@@ -206,7 +206,7 @@ export function createEngine(canvas: HTMLCanvasElement) {
     camera.rotateZ(roll);
 
     // era: history shots hide the modern clock tower
-    town.tower.visible = shot.era === 'new';
+    town.tower.visible = shot.era === 'new' && !!shot.tower;
     town.fields[0].visible = town.fields[1].visible = shot.era === 'new';
 
     // clock hands
@@ -273,7 +273,7 @@ export function createEngine(canvas: HTMLCanvasElement) {
     cat.mesh.visible = !!shot.cat;
     if (shot.cat) {
       const cu = clamp01((t - 43.3) / 3.4);
-      cat.mesh.position.set(lerp(-13, 11, cu), 0.8, 2.8);
+      cat.mesh.position.set(lerp(-4.5, 4.5, cu), 0.8, 2.8);
       cat.mesh.quaternion.copy(camera.quaternion);
       drawCat(cat.ctx, t * 2.2);
       cat.tex.needsUpdate = true;

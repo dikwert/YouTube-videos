@@ -481,6 +481,13 @@ function drawFace(ctx: CanvasRenderingContext2D, p: PersonSpec, cx: number, head
     ctx.lineTo(cx + ex - 22, ey);
     ink(ctx, 6);
   }
+  // cheeks shading
+  for (const s of [-1, 1] as const) {
+    ctx.beginPath();
+    ctx.ellipse(cx + s * rx * 0.55, headY + 22, 16, 10, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(190,80,70,0.18)';
+    ctx.fill();
+  }
   // mouth
   const my = headY + ry * 0.5;
   ctx.beginPath();
@@ -701,10 +708,14 @@ export function drawBoard(ctx: CanvasRenderingContext2D, lines: string[], W = 10
   ctx.fillStyle = INK;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = '900 118px Arial, Helvetica, sans-serif';
+  const maxW = W * 0.84;
   const gap = H / (lines.length + 1);
   lines.forEach((l, i) => {
-    ctx.font = i === 0 ? '900 118px Arial, Helvetica, sans-serif' : '900 84px Arial, Helvetica, sans-serif';
+    let size = i === 0 ? 118 : 84;
+    ctx.font = `900 ${size}px Arial, Helvetica, sans-serif`;
+    const w = ctx.measureText(l).width;
+    if (w > maxW) size = Math.floor(size * (maxW / w));
+    ctx.font = `900 ${size}px Arial, Helvetica, sans-serif`;
     ctx.fillText(l, W / 2, gap * (i + 1));
   });
 }
