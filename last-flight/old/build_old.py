@@ -14,6 +14,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
+from PIL import Image
+
 sys.path.insert(0, 'last-flight/series')
 sys.path.insert(0, 'last-flight/old')
 import anim_v3 as a3  # noqa: E402
@@ -209,6 +212,25 @@ def breathe(body, t):
             f'{body}</g>')
 
 
+GRAIN = Path('last-flight/old/out/grain.png')  # плёночное зерно, создаётся один раз (out/ не в git)
+
+
+def ensure_grain():
+    if not GRAIN.exists():
+        GRAIN.parent.mkdir(parents=True, exist_ok=True)
+        rng = np.random.default_rng(7)
+        Image.fromarray(rng.normal(128, 25, size=(960, 540)).clip(0, 255).astype(np.uint8)).save(GRAIN)
+
+
+def grain(f):
+    """Плёночное зерно поверх кадра (мягкий свет, 35%): шаблон сдвигается каждый кадр, кадр не замирает."""
+    dx, dy = (f * 97) % 540, (f * 151) % 960
+    return (f'<defs><pattern id="grainpat" patternUnits="userSpaceOnUse" width="540" height="960" '
+            f'patternTransform="translate({dx} {dy})"><image href="file://{GRAIN.resolve()}" width="540" height="960"/>'
+            f'</pattern></defs><rect width="{W}" height="{H}" fill="url(#grainpat)" '
+            f'style="mix-blend-mode:soft-light" opacity="0.35"/>')
+
+
 def find_line(lines, sub, pre, start_from):
     for i in range(start_from, len(lines)):
         ln = lines[i]
@@ -290,6 +312,7 @@ def loudnorm(path):
 
 
 def render_part(part):
+    ensure_grain()
     align = json.loads(Path(f'last-flight/old/part{part}_align.json').read_text(encoding='utf-8'))
     beats = make_beats(part, align)
     pdir = SCR / f'part{part}'
@@ -304,7 +327,7 @@ def render_part(part):
         b = beat_at(beats, t)
         body = scene(b['name'], b['params'], max(0.0, t - b['start']))
         sp = pdir / 'svg' / f'f_{f:05d}.svg'
-        svg = BLACK_SVG if b['name'] == 'blackout' else ap.make_svg(breathe(body, t))
+        svg = BLACK_SVG if b['name'] == 'blackout' else ap.make_svg(breathe(body, t) + grain(f))
         sp.write_text(svg, encoding='utf-8')
         manifest.append({'svg': str(sp.resolve()), 'png': str((pdir / 'png' / f'f_{f:05d}.png').resolve()), 'transparent': False})
     # субтитры: по строкам
