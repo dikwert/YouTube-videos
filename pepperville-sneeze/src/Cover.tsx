@@ -3,12 +3,13 @@ import {AbsoluteFill} from 'remotion';
 import {FONT_FAMILY} from './font';
 import './font';
 import {Pepperville} from './Pepperville';
+import {toNew} from './warp';
 
 const fontFamily = FONT_FAMILY;
 
 export const Cover: React.FC = () => (
   <AbsoluteFill>
-    <Pepperville forceTime={52.75} cover />
+    <Pepperville forceTime={toNew(52.75)} cover />
     <div
       style={{
         position: 'absolute',

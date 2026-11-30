@@ -2,12 +2,14 @@ import React, {useLayoutEffect, useRef} from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {createEngine} from './engine';
 import {shotAt} from './timeline';
+import {toOld} from './warp';
 import {Spots, Subtitles} from './Subtitles';
 
 export const Pepperville: React.FC<{forceTime?: number; cover?: boolean}> = ({forceTime, cover}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const t = forceTime ?? frame / fps;
+  const tNew = forceTime ?? frame / fps;
+  const t = toOld(tNew);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engine = useRef<ReturnType<typeof createEngine> | null>(null);
 
@@ -24,7 +26,7 @@ export const Pepperville: React.FC<{forceTime?: number; cover?: boolean}> = ({fo
         <canvas ref={canvasRef} width={1080} height={1920} style={{width: 1080, height: 1920, display: 'block'}} />
       </AbsoluteFill>
       {shot.spots && <Spots t={t} />}
-      <Subtitles t={t} />
+      <Subtitles t={tNew} />
       {!cover && <Audio src={staticFile('audio/mix.wav')} />}
     </AbsoluteFill>
   );
