@@ -111,7 +111,7 @@ def dog_room(t, bark=True):
 def shot_scene(t):
     flash = max(0.0, 1 - t / 0.15)
     body = ['<rect width="1080" height="1920" fill="#0a1424"/>', a3.spruce_band(51, 1150, 14, 240, 420, '#0f2236'),
-            a3.snow_ground(1200), ap.sound('ВЫСТРЕЛ', 540, 900, 150, -4, t, 0.0)]
+            a3.snow_ground(1200), a3.snowfall(t, n=160, seed=23, speed=240, wind=40), ap.sound('ВЫСТРЕЛ', 540, 900, 150, -4, t, 0.0)]
     return os_.wrap(''.join(body), t) + f'<rect width="1080" height="1920" fill="#fff" opacity="{flash:.2f}"/>'
 
 
@@ -330,7 +330,7 @@ def render_part(part):
         b = beat_at(beats, t)
         body = scene(b['name'], b['params'], max(0.0, t - b['start']))
         sp = pdir / 'svg' / f'f_{f:05d}.svg'
-        strength = 0.8 if b['name'] in DARK_BOOST else 0.5
+        strength = 1.0 if b['name'] in ('tunnel', 'shot') else (0.8 if b['name'] in DARK_BOOST else 0.5)
         svg = BLACK_SVG if b['name'] == 'blackout' else ap.make_svg(breathe(body, t) + grain(f, strength))
         sp.write_text(svg, encoding='utf-8')
         manifest.append({'svg': str(sp.resolve()), 'png': str((pdir / 'png' / f'f_{f:05d}.png').resolve()), 'transparent': False})
