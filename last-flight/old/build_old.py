@@ -10,6 +10,7 @@
 import json
 import math
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -372,6 +373,11 @@ def render_part(part):
                     '[0:v][1:v]overlay=format=auto,format=yuv420p[v]', '-map', '[v]', '-map', '2:a', '-c:v', 'libx264',
                     '-preset', 'medium', '-crf', '17', '-c:a', 'aac', '-b:a', '192k', '-shortest', str(out)], check=True)
     loudnorm(out)
+    # кадры части больше не нужны: удаляем сразу, чтобы не забить диск сессии (≈6 ГБ на часть)
+    for d in ('svg', 'png', 'sub'):
+        shutil.rmtree(pdir / d, ignore_errors=True)
+    for name in ('video_nosub.mp4', 'subtrack.mov'):
+        (pdir / name).unlink(missing_ok=True)
     print(f'часть {part}: готово {out}, кадров {nframes}, битов {len(beats)}', flush=True)
 
 
