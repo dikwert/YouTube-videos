@@ -3,16 +3,26 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts PizzaShort out/pizza/video.mp4 --codec h264 --crf 16 --scale 1.3333"
+    "render": "remotion render src/index.ts PizzaShort out/pizza/base.mp4 --codec h264 --crf 16",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.260",
-    "remotion": "4.0.260",
+    "@react-three/fiber": "^8.17.10",
+    "@react-three/postprocessing": "^2.16.6",
+    "@remotion/bundler": "4.0.545",
+    "@remotion/cli": "4.0.545",
+    "@remotion/renderer": "4.0.545",
+    "@remotion/three": "^4.0.545",
+    "postprocessing": "^6.36.4",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "remotion": "4.0.545",
+    "three": "^0.165.0"
   },
   "devDependencies": {
-    "typescript": "5.6.3",
-    "@types/react": "18.3.12"
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@types/three": "^0.165.0",
+    "typescript": "5.6.3"
   }
 }

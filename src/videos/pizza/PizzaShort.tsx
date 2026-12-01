@@ -1,54 +1,27 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile, interpolate, useCurrentFrame} from 'remotion';
-import {Subtitles} from './subtitles';
-import {
-  SceneHook, SceneStreet, ScenePhone, SceneGPS, SceneFloat, SceneBeam, SceneBuckle,
-  SceneSpace, SceneLanding, SceneDoor, SceneReveal, SceneHungry, SceneMuseum, SceneRock, SceneEarth,
-} from './scenes';
+import {AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {ThreeCanvas} from '@remotion/three';
+import {Subtitles} from './Subtitles';
+import {T} from './timing.generated';
+import {PizzaScene} from './PizzaScene';
 
-const FPS = 30;
-// [startSec, endSec, Component]
-const SHOTS: [number, number, React.FC][] = [
-  [0, 4.1, SceneHook],
-  [4.1, 9.1, SceneStreet],
-  [9.1, 11.1, ScenePhone],
-  [11.1, 14.2, SceneGPS],
-  [14.2, 17.4, SceneFloat],
-  [17.4, 19.1, SceneBeam],
-  [19.1, 21.0, SceneBuckle],
-  [21.0, 26.0, SceneSpace],
-  [26.0, 29.5, SceneLanding],
-  [29.5, 33.3, SceneDoor],
-  [33.3, 37.0, SceneReveal],
-  [37.0, 43.0, SceneHungry],
-  [43.0, 44.9, SceneMuseum],
-  [44.9, 50.9, SceneRock],
-  [50.9, 59.0, SceneEarth],
-];
-
-// White flash right after the hook
+/** White flash right after the hook (the pause after "to another planet... and they still didn't tip"). */
 const Flash: React.FC = () => {
-  const f = useCurrentFrame();
-  const t = f / FPS;
-  const o = interpolate(t, [4.0, 4.1, 4.4], [0, 0.95, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  return o > 0 ? <AbsoluteFill style={{background: '#fff', opacity: o}} /> : null;
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const g = frame / fps;
+  const a = interpolate(g, [T.nodrop - 0.1, T.nodrop + 0.05, T.nodrop + 0.3], [0, 0.9, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return <AbsoluteFill style={{background: '#ffffff', opacity: a}} />;
 };
 
+/** 1080x1920 base; the final export renders at 1440x2560 (scale 4/3). */
 export const PizzaShort: React.FC = () => (
   <AbsoluteFill style={{background: '#000'}}>
-    {SHOTS.map(([s, e, C], i) => {
-      const from = Math.round(s * FPS);
-      const dur = Math.round((e - s) * FPS);
-      return (
-        <Sequence key={i} from={from} durationInFrames={dur}>
-          <AbsoluteFill>
-            <C />
-          </AbsoluteFill>
-        </Sequence>
-      );
-    })}
+    <ThreeCanvas width={1080} height={1920} camera={{fov: 50, near: 0.05, far: 1000, position: [0, 1.2, 0]}}>
+      <PizzaScene />
+    </ThreeCanvas>
     <Flash />
     <Subtitles />
-    <Audio src={staticFile("mix.wav")} />
+    <Audio src={staticFile('audio/pizza/mix.wav')} />
   </AbsoluteFill>
 );
