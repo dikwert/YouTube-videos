@@ -49,6 +49,6 @@ export const PizzaShort: React.FC = () => (
     })}
     <Flash />
     <Subtitles />
-    <Audio src={staticFile('voice.wav')} />
+    <Audio src={staticFile("mix.wav")} />
   </AbsoluteFill>
 );
