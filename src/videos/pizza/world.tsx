@@ -272,15 +272,13 @@ export const plankTex = () =>
 
 // ---------- ink + primitives ----------
 
-/** Black ink outline on every edge of a solid box (the 3D ink pass). */
-const Ink: React.FC<{s: [number, number, number]}> = ({s}) => {
-  const geo = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(s[0], s[1], s[2])), [s[0], s[1], s[2]]);
-  return (
-    <lineSegments geometry={geo}>
-      <lineBasicMaterial color={INK_COLOR} />
-    </lineSegments>
-  );
-};
+/** Thick black ink outline: an inverted hull slightly larger than the solid (back faces only). */
+const Ink: React.FC<{s: [number, number, number]}> = ({s}) => (
+  <mesh scale={[1.045, 1.045, 1.045]}>
+    <boxGeometry args={s} />
+    <meshBasicMaterial color={INK_COLOR} side={THREE.BackSide} toneMapped={false} />
+  </mesh>
+);
 
 export const Box: React.FC<{p: [number, number, number]; s: [number, number, number]; c: string; r?: number; ink?: boolean; emissive?: string; opacity?: number}> = ({p, s, c, r = 0, ink = true, emissive, opacity}) => (
   <group position={p} rotation={[0, r, 0]}>
