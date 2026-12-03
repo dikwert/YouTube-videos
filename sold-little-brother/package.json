@@ -1,0 +1,23 @@
+{
+  "name": "sold-little-brother",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts SoldBrother out/video.mp4 --codec h264 --crf 16"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.122.0",
+    "@react-three/fiber": "^8.18.0",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@remotion/three": "^4.0.548",
+    "@types/react": "^18.3.32",
+    "@types/three": "^0.170.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.548",
+    "three": "^0.170.0",
+    "typescript": "^7.0.2"
+  }
+}
