@@ -1,0 +1,135 @@
+[
+ {
+  "text": "For thirty years, Gus never dropped a single plate.",
+  "s": 0.0,
+  "e": 2.64,
+  "i0": 0,
+  "n": 9
+ },
+ {
+  "text": "Tonight, the clumsiest man alive just walked in.",
+  "s": 2.76,
+  "e": 6.08,
+  "i0": 9,
+  "n": 8
+ },
+ {
+  "text": "Rosie's Diner. Ten thousand shifts. Zero broken plates.",
+  "s": 6.253,
+  "e": 11.52,
+  "i0": 17,
+  "n": 8
+ },
+ {
+  "text": "Tonight, the whole town came to celebrate.",
+  "s": 11.58,
+  "e": 14.16,
+  "i0": 25,
+  "n": 7
+ },
+ {
+  "text": "Then the door opened. Meet Barry.",
+  "s": 14.272,
+  "e": 16.64,
+  "i0": 32,
+  "n": 6
+ },
+ {
+  "text": "Barry once tripped over a phone call.",
+  "s": 16.787,
+  "e": 18.96,
+  "i0": 38,
+  "n": 7
+ },
+ {
+  "text": "Barry ordered soup. Barry sneezed. The soup flew.",
+  "s": 19.067,
+  "e": 22.56,
+  "i0": 45,
+  "n": 8
+ },
+ {
+  "text": "Gus caught it. Mid-air. Not one drop.",
+  "s": 22.68,
+  "e": 25.76,
+  "i0": 53,
+  "n": 7
+ },
+ {
+  "text": "Barry reached for the salt. His elbow hit a full tray.",
+  "s": 25.92,
+  "e": 29.8,
+  "i0": 60,
+  "n": 11
+ },
+ {
+  "text": "Six plates launched. Gus caught all six. Behind his back.",
+  "s": 29.89,
+  "e": 34.0,
+  "i0": 71,
+  "n": 10
+ },
+ {
+  "text": "Barry stood up to clap. His chair hit the dessert cart.",
+  "s": 34.147,
+  "e": 37.52,
+  "i0": 81,
+  "n": 11
+ },
+ {
+  "text": "A three-layer cake rolled toward the window.",
+  "s": 37.8,
+  "e": 40.0,
+  "i0": 92,
+  "n": 7
+ },
+ {
+  "text": "Gus slid across the floor and stopped it with one finger.",
+  "s": 40.26,
+  "e": 43.44,
+  "i0": 99,
+  "n": 11
+ },
+ {
+  "text": "The diner went silent. Then it exploded.",
+  "s": 43.6,
+  "e": 46.72,
+  "i0": 110,
+  "n": 7
+ },
+ {
+  "text": "Luckily, the mayor brought a golden record plate.",
+  "s": 46.83,
+  "e": 49.68,
+  "i0": 117,
+  "n": 8
+ },
+ {
+  "text": "Unluckily, he let Barry hand it over.",
+  "s": 49.893,
+  "e": 52.24,
+  "i0": 125,
+  "n": 7
+ },
+ {
+  "text": "Barry tripped. The plate flew. Gus dove. And caught it.",
+  "s": 52.373,
+  "e": 56.8,
+  "i0": 132,
+  "n": 10
+ },
+ {
+  "text": "Then Barry hugged him. Great job, buddy! One friendly slap. On the back.",
+  "s": 56.928,
+  "e": 61.84,
+  "i0": 142,
+  "n": 13
+ },
+ {
+  "text": "The new record: thirty years and four minutes.",
+  "s": 62.04,
+  "e": 65.68,
+  "i0": 155,
+  "n": 8
+ }
+]

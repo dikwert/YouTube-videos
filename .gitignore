@@ -1,0 +1,4 @@
+node_modules/
+out/
+src/videos/waiter/audio/*.wav
+src/videos/waiter/audio/*.mp3
