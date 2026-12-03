@@ -68,7 +68,7 @@ export const SHOTS: ShotDef[] = [
       <>
         <StreetNight />
         <group position={[0, 0, -6 - ease(clamp(t / dur)) * 8]}>
-          <Car p={[0, 0, 0]} spin={t * 12} />
+          <Car p={[0, 0, 0]} spin={t * 4} />
           <Person st={{kind: 'kevin', pose: 'seated_hand', expr: 'bored', variant: 0}} feet={[0.5, 0.9, 0.9]} height={1.1} />
         </group>
       </>
@@ -109,7 +109,7 @@ export const SHOTS: ShotDef[] = [
         <>
           <StreetNight />
           <group position={[0, lift, -6]} rotation={[0, 0, wob]}>
-            <Car p={[0, 0, 0]} spin={t * 20} />
+            <Car p={[0, 0, 0]} spin={t * 5} />
           </group>
         </>
       );
@@ -124,9 +124,9 @@ export const SHOTS: ShotDef[] = [
       return (
         <>
           <DaySky />
-          <UFO p={[0, 28, -22]} beamLen={22} beamOpacity={0.35 + 0.1 * Math.sin(t * 9)} />
+          <UFO p={[0, 28, -22]} beamLen={22} beamOpacity={0.4} />
           <group position={[0, 6 + k * 8, -22]}>
-            <Car p={[0, 0, 0]} spin={t * 30} />
+            <Car p={[0, 0, 0]} spin={t * 6} />
           </group>
           <House p={[-8, 0, -4]} s={[6, 8, 6]} colour="#a8553e" seed={3} />
           <House p={[9, 0, -6]} s={[6, 9, 6]} colour="#c48a52" seed={8} />
@@ -171,7 +171,7 @@ export const SHOTS: ShotDef[] = [
         <>
           <SpaceScene />
           <group position={[x, 3, -14]} rotation={[0, 0, 0.05]}>
-            <Car p={[0, 0, 0]} spin={t * 40} sign={false} />
+            <Car p={[0, 0, 0]} spin={t * 6} sign={false} />
           </group>
         </>
       );
@@ -189,7 +189,7 @@ export const SHOTS: ShotDef[] = [
           <Satellite p={[x, 4, -8]} ry={0.4} />
           <Astronaut feet={[-6, 4, -20]} height={3.5} wave={t * 6} />
           <group position={[0, 2.6, -14]}>
-            <Car p={[0, 0, 0]} spin={t * 40} sign={false} />
+            <Car p={[0, 0, 0]} spin={t * 6} sign={false} />
           </group>
         </>
       );
@@ -341,7 +341,7 @@ export const SHOTS: ShotDef[] = [
           <Alien key={i} seed={400 + i} feet={[x, 0, z]} height={2.0} mouth={0} ry={-0.4} />
         ))}
         {[0, 1, 2, 3].map((i) => (
-          <Sphere key={i} p={[-3.8 + i * 2.4, 2.8, -3.8 + (i % 2) * 0.4]} r={0.12} c="#ffffff" emissive="#ffffff" opacity={Math.sin(t * 8 + i) > 0.8 ? 1 : 0} basic />
+          <Sphere key={i} p={[-3.8 + i * 2.4, 2.8, -3.8 + (i % 2) * 0.4]} r={0.12} c="#ffffff" emissive="#ffffff" opacity={1} basic />
         ))}
       </>
     ),
