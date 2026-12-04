@@ -103,7 +103,7 @@ function StreetSet({f}: {f: number}) {
       <mesh position={[3.6, 5.1, 2]}><sphereGeometry args={[0.36, 16, 12]} /><meshBasicMaterial color="#ffe3a0" toneMapped={false} /></mesh>
       <pointLight position={[3.6, 4.6, 2]} intensity={60} color="#ffcf7a" distance={18} />
       <mesh position={[-10, 13, -32]}><sphereGeometry args={[1.4, 24, 16]} /><meshBasicMaterial color="#fff6d5" toneMapped={false} /></mesh>
-      <points key={f % 2 ? 'a' : 'b'} position={[0, (f * 0.03) % 4, 0]}>
+      <points position={[0, (f * 0.03) % 4, 0]}>
         <bufferGeometry><bufferAttribute attach="attributes-position" args={[sparkles, 3]} count={360} /></bufferGeometry>
         <pointsMaterial size={0.07} color="#ffe9b0" transparent opacity={0.8} />
       </points>
