@@ -1,0 +1,872 @@
+[
+ {
+  "s": 0.0,
+  "e": 1.354,
+  "words": [
+   {
+    "w": "Item:",
+    "red": false
+   },
+   {
+    "w": "one",
+    "red": false
+   },
+   {
+    "w": "little",
+    "red": false
+   },
+   {
+    "w": "brother.",
+    "red": false
+   }
+  ],
+  "text": "Item: one little brother."
+ },
+ {
+  "s": 1.569,
+  "e": 2.462,
+  "words": [
+   {
+    "w": "Slightly",
+    "red": false
+   },
+   {
+    "w": "used.",
+    "red": false
+   }
+  ],
+  "text": "Slightly used."
+ },
+ {
+  "s": 2.537,
+  "e": 4.246,
+  "words": [
+   {
+    "w": "Starting",
+    "red": false
+   },
+   {
+    "w": "bid:",
+    "red": false
+   },
+   {
+    "w": "one",
+    "red": false
+   },
+   {
+    "w": "dollar.",
+    "red": false
+   }
+  ],
+  "text": "Starting bid: one dollar."
+ },
+ {
+  "s": 4.431,
+  "e": 5.662,
+  "words": [
+   {
+    "w": "This",
+    "red": false
+   },
+   {
+    "w": "is",
+    "red": false
+   },
+   {
+    "w": "Tyler.",
+    "red": false
+   }
+  ],
+  "text": "This is Tyler."
+ },
+ {
+  "s": 5.764,
+  "e": 6.646,
+  "words": [
+   {
+    "w": "He's",
+    "red": false
+   },
+   {
+    "w": "ten.",
+    "red": false
+   }
+  ],
+  "text": "He's ten."
+ },
+ {
+  "s": 6.723,
+  "e": 7.785,
+  "words": [
+   {
+    "w": "And",
+    "red": false
+   },
+   {
+    "w": "that's",
+    "red": false
+   },
+   {
+    "w": "Max.",
+    "red": false
+   }
+  ],
+  "text": "And that's Max."
+ },
+ {
+  "s": 7.838,
+  "e": 8.554,
+  "words": [
+   {
+    "w": "His",
+    "red": false
+   },
+   {
+    "w": "little",
+    "red": false
+   },
+   {
+    "w": "brother.",
+    "red": false
+   }
+  ],
+  "text": "His little brother."
+ },
+ {
+  "s": 8.8,
+  "e": 11.077,
+  "words": [
+   {
+    "w": "Max",
+    "red": false
+   },
+   {
+    "w": "ate",
+    "red": false
+   },
+   {
+    "w": "Tyler's",
+    "red": false
+   },
+   {
+    "w": "last",
+    "red": false
+   },
+   {
+    "w": "slice",
+    "red": false
+   },
+   {
+    "w": "of",
+    "red": false
+   },
+   {
+    "w": "pizza.",
+    "red": false
+   }
+  ],
+  "text": "Max ate Tyler's last slice of pizza."
+ },
+ {
+  "s": 11.221,
+  "e": 12.738,
+  "words": [
+   {
+    "w": "So",
+    "red": false
+   },
+   {
+    "w": "Tyler",
+    "red": false
+   },
+   {
+    "w": "did",
+    "red": false
+   },
+   {
+    "w": "what",
+    "red": false
+   },
+   {
+    "w": "any",
+    "red": false
+   },
+   {
+    "w": "brother",
+    "red": false
+   },
+   {
+    "w": "would.",
+    "red": false
+   }
+  ],
+  "text": "So Tyler did what any brother would."
+ },
+ {
+  "s": 12.944,
+  "e": 14.462,
+  "words": [
+   {
+    "w": "He",
+    "red": false
+   },
+   {
+    "w": "took",
+    "red": false
+   },
+   {
+    "w": "a",
+    "red": false
+   },
+   {
+    "w": "photo…",
+    "red": false
+   }
+  ],
+  "text": "He took a photo…"
+ },
+ {
+  "s": 14.492,
+  "e": 15.815,
+  "words": [
+   {
+    "w": "and",
+    "red": false
+   },
+   {
+    "w": "listed",
+    "red": false
+   },
+   {
+    "w": "Max",
+    "red": false
+   },
+   {
+    "w": "online.",
+    "red": false
+   }
+  ],
+  "text": "and listed Max online."
+ },
+ {
+  "s": 16.062,
+  "e": 17.477,
+  "words": [
+   {
+    "w": "\"Sticky.",
+    "red": false
+   },
+   {
+    "w": "Loud.",
+    "red": false
+   }
+  ],
+  "text": "\"Sticky. Loud."
+ },
+ {
+  "s": 17.754,
+  "e": 18.954,
+  "words": [
+   {
+    "w": "Bites",
+    "red": false
+   },
+   {
+    "w": "sometimes.\"",
+    "red": false
+   }
+  ],
+  "text": "Bites sometimes.\""
+ },
+ {
+  "s": 19.123,
+  "e": 20.185,
+  "words": [
+   {
+    "w": "Ten",
+    "red": false
+   },
+   {
+    "w": "minutes",
+    "red": false
+   },
+   {
+    "w": "later…",
+    "red": false
+   }
+  ],
+  "text": "Ten minutes later…"
+ },
+ {
+  "s": 20.277,
+  "e": 21.292,
+  "words": [
+   {
+    "w": "first",
+    "red": false
+   },
+   {
+    "w": "bid.",
+    "red": false
+   }
+  ],
+  "text": "first bid."
+ },
+ {
+  "s": 21.403,
+  "e": 22.708,
+  "words": [
+   {
+    "w": "Five",
+    "red": false
+   },
+   {
+    "w": "dollars.",
+    "red": false
+   }
+  ],
+  "text": "Five dollars."
+ },
+ {
+  "s": 22.782,
+  "e": 23.692,
+  "words": [
+   {
+    "w": "Then",
+    "red": false
+   },
+   {
+    "w": "fifty.",
+    "red": false
+   }
+  ],
+  "text": "Then fifty."
+ },
+ {
+  "s": 23.815,
+  "e": 25.354,
+  "words": [
+   {
+    "w": "Then",
+    "red": false
+   },
+   {
+    "w": "five",
+    "red": false
+   },
+   {
+    "w": "thousand.",
+    "red": false
+   }
+  ],
+  "text": "Then five thousand."
+ },
+ {
+  "s": 25.579,
+  "e": 26.708,
+  "words": [
+   {
+    "w": "By",
+    "red": false
+   },
+   {
+    "w": "midnight…",
+    "red": false
+   }
+  ],
+  "text": "By midnight…"
+ },
+ {
+  "s": 26.862,
+  "e": 28.431,
+  "words": [
+   {
+    "w": "ONE",
+    "red": true
+   },
+   {
+    "w": "MILLION",
+    "red": true
+   },
+   {
+    "w": "dollars.",
+    "red": false
+   }
+  ],
+  "text": "ONE MILLION dollars."
+ },
+ {
+  "s": 28.615,
+  "e": 30.585,
+  "words": [
+   {
+    "w": "News",
+    "red": false
+   },
+   {
+    "w": "trucks",
+    "red": false
+   },
+   {
+    "w": "surrounded",
+    "red": false
+   },
+   {
+    "w": "the",
+    "red": false
+   },
+   {
+    "w": "house.",
+    "red": false
+   }
+  ],
+  "text": "News trucks surrounded the house."
+ },
+ {
+  "s": 30.652,
+  "e": 32.554,
+  "words": [
+   {
+    "w": "Scientists",
+    "red": false
+   },
+   {
+    "w": "wanted",
+    "red": false
+   },
+   {
+    "w": "Max",
+    "red": false
+   },
+   {
+    "w": "for",
+    "red": false
+   },
+   {
+    "w": "research.",
+    "red": false
+   }
+  ],
+  "text": "Scientists wanted Max for research."
+ },
+ {
+  "s": 32.665,
+  "e": 33.969,
+  "words": [
+   {
+    "w": "NASA",
+    "red": false
+   },
+   {
+    "w": "wanted",
+    "red": false
+   },
+   {
+    "w": "him",
+    "red": false
+   },
+   {
+    "w": "for",
+    "red": false
+   },
+   {
+    "w": "space.",
+    "red": false
+   }
+  ],
+  "text": "NASA wanted him for space."
+ },
+ {
+  "s": 34.246,
+  "e": 36.369,
+  "words": [
+   {
+    "w": "A",
+    "red": false
+   },
+   {
+    "w": "tiny",
+    "red": false
+   },
+   {
+    "w": "island",
+    "red": false
+   },
+   {
+    "w": "queen",
+    "red": false
+   },
+   {
+    "w": "wanted",
+    "red": false
+   },
+   {
+    "w": "a",
+    "red": false
+   },
+   {
+    "w": "prince.",
+    "red": false
+   }
+  ],
+  "text": "A tiny island queen wanted a prince."
+ },
+ {
+  "s": 36.477,
+  "e": 38.4,
+  "words": [
+   {
+    "w": "And",
+    "red": false
+   },
+   {
+    "w": "a",
+    "red": false
+   },
+   {
+    "w": "man",
+    "red": false
+   },
+   {
+    "w": "in",
+    "red": false
+   },
+   {
+    "w": "a",
+    "red": false
+   },
+   {
+    "w": "black",
+    "red": false
+   },
+   {
+    "w": "suit",
+    "red": false
+   },
+   {
+    "w": "kept",
+    "red": false
+   },
+   {
+    "w": "typing…",
+    "red": false
+   }
+  ],
+  "text": "And a man in a black suit kept typing…"
+ },
+ {
+  "s": 38.646,
+  "e": 39.569,
+  "words": [
+   {
+    "w": "\"Name",
+    "red": false
+   },
+   {
+    "w": "your",
+    "red": false
+   },
+   {
+    "w": "price.\"",
+    "red": false
+   }
+  ],
+  "text": "\"Name your price.\""
+ },
+ {
+  "s": 39.744,
+  "e": 41.231,
+  "words": [
+   {
+    "w": "Tyler",
+    "red": false
+   },
+   {
+    "w": "panicked.",
+    "red": false
+   }
+  ],
+  "text": "Tyler panicked."
+ },
+ {
+  "s": 41.354,
+  "e": 42.831,
+  "words": [
+   {
+    "w": "Mom",
+    "red": false
+   },
+   {
+    "w": "was",
+    "red": false
+   },
+   {
+    "w": "coming",
+    "red": false
+   },
+   {
+    "w": "home",
+    "red": false
+   },
+   {
+    "w": "in",
+    "red": false
+   },
+   {
+    "w": "ten",
+    "red": false
+   },
+   {
+    "w": "minutes.",
+    "red": false
+   }
+  ],
+  "text": "Mom was coming home in ten minutes."
+ },
+ {
+  "s": 42.964,
+  "e": 44.369,
+  "words": [
+   {
+    "w": "Final",
+    "red": false
+   },
+   {
+    "w": "countdown.",
+    "red": false
+   }
+  ],
+  "text": "Final countdown."
+ },
+ {
+  "s": 44.513,
+  "e": 46.615,
+  "words": [
+   {
+    "w": "Three…",
+    "red": false
+   },
+   {
+    "w": "Two…",
+    "red": false
+   }
+  ],
+  "text": "Three… Two…"
+ },
+ {
+  "s": 46.731,
+  "e": 48.308,
+  "words": [
+   {
+    "w": "One…",
+    "red": false
+   },
+   {
+    "w": "SOLD!",
+    "red": true
+   }
+  ],
+  "text": "One… SOLD!"
+ },
+ {
+  "s": 48.452,
+  "e": 49.169,
+  "words": [
+   {
+    "w": "To",
+    "red": false
+   },
+   {
+    "w": "user…",
+    "red": false
+   }
+  ],
+  "text": "To user…"
+ },
+ {
+  "s": 49.446,
+  "e": 51.569,
+  "words": [
+   {
+    "w": "\"MaxIsTheBest_7.\"",
+    "red": false
+   }
+  ],
+  "text": "\"MaxIsTheBest_7.\""
+ },
+ {
+  "s": 51.723,
+  "e": 52.985,
+  "words": [
+   {
+    "w": "Tyler",
+    "red": false
+   },
+   {
+    "w": "froze.",
+    "red": false
+   }
+  ],
+  "text": "Tyler froze."
+ },
+ {
+  "s": 53.148,
+  "e": 54.277,
+  "words": [
+   {
+    "w": "He",
+    "red": false
+   },
+   {
+    "w": "turned",
+    "red": false
+   },
+   {
+    "w": "around.",
+    "red": false
+   }
+  ],
+  "text": "He turned around."
+ },
+ {
+  "s": 54.431,
+  "e": 55.815,
+  "words": [
+   {
+    "w": "Max",
+    "red": false
+   },
+   {
+    "w": "was",
+    "red": false
+   },
+   {
+    "w": "on",
+    "red": false
+   },
+   {
+    "w": "the",
+    "red": false
+   },
+   {
+    "w": "bed…",
+    "red": false
+   }
+  ],
+  "text": "Max was on the bed…"
+ },
+ {
+  "s": 55.838,
+  "e": 56.985,
+  "words": [
+   {
+    "w": "holding",
+    "red": false
+   },
+   {
+    "w": "Mom's",
+    "red": false
+   },
+   {
+    "w": "credit",
+    "red": false
+   },
+   {
+    "w": "card.",
+    "red": false
+   }
+  ],
+  "text": "holding Mom's credit card."
+ },
+ {
+  "s": 57.292,
+  "e": 58.4,
+  "words": [
+   {
+    "w": "\"I",
+    "red": false
+   },
+   {
+    "w": "bought",
+    "red": false
+   },
+   {
+    "w": "myself,\"",
+    "red": false
+   }
+  ],
+  "text": "\"I bought myself,\""
+ },
+ {
+  "s": 58.462,
+  "e": 59.077,
+  "words": [
+   {
+    "w": "Max",
+    "red": false
+   },
+   {
+    "w": "smiled.",
+    "red": false
+   }
+  ],
+  "text": "Max smiled."
+ },
+ {
+  "s": 59.354,
+  "e": 60.985,
+  "words": [
+   {
+    "w": "\"Now",
+    "red": false
+   },
+   {
+    "w": "you're",
+    "red": false
+   },
+   {
+    "w": "MY",
+    "red": true
+   },
+   {
+    "w": "servant.\"",
+    "red": false
+   }
+  ],
+  "text": "\"Now you're MY servant.\""
+ },
+ {
+  "s": 61.128,
+  "e": 63.231,
+  "words": [
+   {
+    "w": "Tyler",
+    "red": false
+   },
+   {
+    "w": "did",
+    "red": false
+   },
+   {
+    "w": "Max's",
+    "red": false
+   },
+   {
+    "w": "chores…",
+    "red": false
+   }
+  ],
+  "text": "Tyler did Max's chores…"
+ },
+ {
+  "s": 63.288,
+  "e": 63.938,
+  "words": [
+   {
+    "w": "forever.",
+    "red": false
+   }
+  ],
+  "text": "forever."
+ }
+]
