@@ -2,12 +2,12 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate} from 'remotion';
 import timeline from './timeline_p1.json';
 
-const W = 1080;
-const H = 1920;
-const GROUND = 1150; // линия земли — фигуры стоят здесь, субтитры ниже (центр ~68% высоты)
-const FONT = "'Bebas Neue','Oswald','Arial Black',Impact,'DejaVu Sans',sans-serif";
+export const W = 1080;
+export const H = 1920;
+export const GROUND = 1150; // линия земли — фигуры стоят здесь, субтитры ниже (центр ~68% высоты)
+export const FONT = "'Bebas Neue','Oswald','Arial Black',Impact,'DejaVu Sans',sans-serif";
 
-const C = {
+export const C = {
   far: '#9AAFA8',
   mid: '#5C7D6E',
   forest: '#3E6656',
@@ -27,11 +27,11 @@ const C = {
   ink: '#2a2620',
 };
 
-const ORANGE_WORDS = new Set(['ЧЕТЫРНАДЦАТЬ', 'ПЕРЕОХЛАЖДЕНИЕ', 'СПИЧЕК', 'ВЗЛЁТ', '9%', 'ОГОНЬ', 'КАК']);
+export const ORANGE_WORDS = new Set(['ЧЕТЫРНАДЦАТЬ', 'ПЕРЕОХЛАЖДЕНИЕ', 'СПИЧЕК', 'ВЗЛЁТ', '9%', 'ОГОНЬ', 'КАК']);
 
 /* ---------------- фон: небо + 3 плана елей с параллаксом ---------------- */
 
-const Svg: React.FC<{children: React.ReactNode}> = ({children}) => (
+export const Svg: React.FC<{children: React.ReactNode}> = ({children}) => (
   <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
     {children}
   </svg>
@@ -86,7 +86,7 @@ const Rain: React.FC<{amount?: number}> = ({amount = 60}) => {
   );
 };
 
-const Background: React.FC<{tone?: 'day' | 'dusk' | 'night'; rain?: boolean; drift?: number}> = ({
+export const Background: React.FC<{tone?: 'day' | 'dusk' | 'night'; rain?: boolean; drift?: number}> = ({
   tone = 'day', rain = true, drift,
 }) => {
   const f = useCurrentFrame();
@@ -116,7 +116,7 @@ const Background: React.FC<{tone?: 'day' | 'dusk' | 'night'; rain?: boolean; dri
 
 /* ---------------- Денис: плоская заливка, без жёсткой обводки ---------------- */
 
-const Denis: React.FC<{
+export const Denis: React.FC<{
   x: number; y: number; s?: number; armL?: number; armR?: number; talk?: boolean; shiver?: number; flip?: boolean;
 }> = ({x, y, s = 1, armL = 0, armR = 0, talk = false, shiver = 0, flip = false}) => {
   const f = useCurrentFrame();
@@ -180,7 +180,7 @@ const Denis: React.FC<{
 
 /* ---------------- вертолёт ---------------- */
 
-const Heli: React.FC<{x: number; y: number; s?: number; flip?: boolean}> = ({x, y, s = 1, flip = false}) => {
+export const Heli: React.FC<{x: number; y: number; s?: number; flip?: boolean}> = ({x, y, s = 1, flip = false}) => {
   const f = useCurrentFrame();
   const spin = Math.abs(Math.sin(f * 1.3));
   return (
@@ -200,7 +200,7 @@ const Heli: React.FC<{x: number; y: number; s?: number; flip?: boolean}> = ({x, 
 
 /* ---------------- общие элементы интерфейса ---------------- */
 
-const Badge: React.FC<{text: string; bg: string; fg?: string; y?: number}> = ({text, bg, fg = '#fff', y = 130}) => (
+export const Badge: React.FC<{text: string; bg: string; fg?: string; y?: number}> = ({text, bg, fg = '#fff', y = 130}) => (
   <div
     style={{
       position: 'absolute',
@@ -223,7 +223,7 @@ const Badge: React.FC<{text: string; bg: string; fg?: string; y?: number}> = ({t
   </div>
 );
 
-const Paper: React.FC<{children: React.ReactNode; top?: number; height?: number}> = ({children, top = 300, height = 700}) => (
+export const Paper: React.FC<{children: React.ReactNode; top?: number; height?: number}> = ({children, top = 300, height = 700}) => (
   <div
     style={{
       position: 'absolute',
@@ -245,7 +245,7 @@ const Paper: React.FC<{children: React.ReactNode; top?: number; height?: number}
   </div>
 );
 
-const Chip: React.FC<{label: string; cross?: boolean}> = ({label, cross = false}) => (
+export const Chip: React.FC<{label: string; cross?: boolean}> = ({label, cross = false}) => (
   <div style={{width: 200, textAlign: 'center', position: 'relative'}}>
     <div
       style={{
@@ -269,7 +269,7 @@ const Chip: React.FC<{label: string; cross?: boolean}> = ({label, cross = false}
   </div>
 );
 
-const YellowTag: React.FC<{text: string; x: number; y: number}> = ({text, x, y}) => (
+export const YellowTag: React.FC<{text: string; x: number; y: number}> = ({text, x, y}) => (
   <div
     style={{
       position: 'absolute',
@@ -293,7 +293,7 @@ const YellowTag: React.FC<{text: string; x: number; y: number}> = ({text, x, y})
 /* ---------------- сцены (кадр меняется каждые 2–3 сек) ---------------- */
 
 // камера: медленный наезд + лёгкое покачивание
-const Cam: React.FC<{children: React.ReactNode; zoom?: number}> = ({children, zoom = 0.0009}) => {
+export const Cam: React.FC<{children: React.ReactNode; zoom?: number}> = ({children, zoom = 0.0009}) => {
   const f = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const z = 1 + f * zoom;
@@ -471,7 +471,7 @@ const VInvTitle: React.FC = () => (
   <Cam>
     <Background />
     <Paper top={420} height={560}>
-      <div style={{fontSize: 130, fontWeight: 900, textAlign: 'center', marginTop: 120, color: C.ink}}>ЧТО У НЕГО ЕСТЬ?</div>
+      <div style={{fontSize: 96, fontWeight: 900, textAlign: 'center', marginTop: 150, color: C.ink}}>ЧТО У НЕГО ЕСТЬ?</div>
     </Paper>
   </Cam>
 );
@@ -521,13 +521,13 @@ const VNoFood: React.FC = () => (
 );
 
 // a1–a3: вставка «Буба VPN» — телефон сверху, Денис у вертолёта снизу
-const VAd: React.FC = () => {
+export const VAd: React.FC = () => {
   const f = useCurrentFrame();
   const tog = interpolate(f, [0, 12], [0, 1], {extrapolateRight: 'clamp'});
   return (
     <Cam>
       <Background tone="day" />
-      <div style={{position: 'absolute', left: 300, top: 300, width: 480, height: 640, background: '#1d1f22', borderRadius: 56, padding: 22, boxShadow: '0 20px 40px rgba(0,0,0,.35)'}}>
+      <div style={{position: 'absolute', left: 470, top: 260, width: 440, height: 580, background: '#1d1f22', borderRadius: 56, padding: 22, boxShadow: '0 20px 40px rgba(0,0,0,.35)'}}>
         <div style={{width: '100%', height: '100%', borderRadius: 40, background: '#f2f4f5', padding: 40, fontFamily: FONT, color: C.ink}}>
           <div style={{width: 110, height: 110, borderRadius: 28, background: '#3E6656', margin: '0 auto 24px'}} />
           <div style={{textAlign: 'center', fontWeight: 900, fontSize: 60}}>БУБА VPN</div>
@@ -541,7 +541,7 @@ const VAd: React.FC = () => {
         </div>
       </div>
       <Heli x={790} y={1000} s={0.55} />
-      <Denis x={360} y={GROUND} s={0.95} talk armR={-20} />
+      <Denis x={260} y={GROUND} s={0.95} talk armR={-20} />
       <Badge text="ДО ВЫЛЕТА" bg={C.yellow} fg={C.ink} />
     </Cam>
   );
@@ -581,7 +581,7 @@ const VCold: React.FC = () => (
   <Cam>
     <Background tone="night" />
     <Paper top={420} height={600}>
-      <div style={{fontSize: 150, fontWeight: 900, color: C.red, textAlign: 'center', marginTop: 40}}>ПЕРЕОХЛАЖДЕНИЕ</div>
+      <div style={{fontSize: 96, fontWeight: 900, color: C.red, textAlign: 'center', marginTop: 60}}>ПЕРЕОХЛАЖДЕНИЕ</div>
       <div style={{fontSize: 70, fontWeight: 700, textAlign: 'center', marginTop: 40}}>К УТРУ</div>
     </Paper>
   </Cam>
@@ -679,7 +679,7 @@ const VISUAL: Record<string, React.FC> = {
 
 /* ---------------- субтитры: белые капсом, чёрная обводка, ключевые — оранжевым ---------------- */
 
-const Subtitle: React.FC<{text: string; isAd?: boolean}> = ({text, isAd}) => {
+export const Subtitle: React.FC<{text: string; isAd?: boolean}> = ({text, isAd}) => {
   const f = useCurrentFrame();
   const op = interpolate(f, [0, 3], [0, 1], {extrapolateRight: 'clamp'});
   const words = text.split(' ');
@@ -694,7 +694,7 @@ const Subtitle: React.FC<{text: string; isAd?: boolean}> = ({text, isAd}) => {
         textAlign: 'center',
         fontFamily: FONT,
         fontWeight: 900,
-        fontSize: 92,
+        fontSize: text.length > 22 ? 74 : 92,
         lineHeight: 1.05,
         opacity: op,
         color: '#FFFFFF',
@@ -728,7 +728,7 @@ const Subtitle: React.FC<{text: string; isAd?: boolean}> = ({text, isAd}) => {
   );
 };
 
-const AdTag: React.FC = () => (
+export const AdTag: React.FC = () => (
   <div
     style={{
       position: 'absolute',
@@ -747,16 +747,17 @@ const AdTag: React.FC = () => (
   </div>
 );
 
-type Seg = {id: string; start: number; dur: number; sub: string; group: string; voice: string};
+export type Seg = {id: string; start: number; dur: number; sub: string; group: string; voice: string};
 
 export const Part1: React.FC = () => {
   const {fps} = useVideoConfig();
   const segs = timeline.segments as Seg[];
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
-      {segs.map((s) => {
+      {segs.map((s, i) => {
         const from = Math.round(s.start * fps);
-        const dur = Math.max(1, Math.round((s.dur + 0.25) * fps));
+        const next = segs[i + 1] ? segs[i + 1].start : timeline.duration;
+        const dur = Math.max(1, Math.round((next - s.start) * fps));
         const Visual = VISUAL[s.id];
         const isAd = s.group === 'ad';
         return (
