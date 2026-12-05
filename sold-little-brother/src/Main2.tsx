@@ -426,9 +426,9 @@ export function Main2() {
     // 19 Tyler panics, close-up
     {a: 40.9, b: 41.35, node: <Shot dur={sec(0.45)} set="bed" cam={{p0: [0, 1.5, 5.2], p1: [0, 1.5, 4.8], l0: [0, 1.5, 0], l1: [0, 1.5, 0], fov: 40}}>{(f) => <Figure o={TYLER} f={f} h={3.6} keyId="tyler-panic" seed={41} pose={{armL: [2.4, 0.2, 'open'], armR: [2.6, 0.2, 'open']}} look={{eye: 'wide', brow: 'worried', mouth: 'shout'}} />}</Shot>},
     // 20 phone notification
-    {a: 41.35, b: 42.96, node: <Shot dur={sec(1.61)} set="bed" cam={{p0: [0, 1.5, 7], p1: [0, 1.5, 6.6], l0: [0, 1.5, 0], l1: [0, 1.5, 0]}} dom={<Notification />} />},
+    {a: 41.35, b: 42.96, node: <Shot dur={sec(1.61)} set="bed" cam={{p0: [0, 1.5, 7], p1: [0, 1.5, 6.6], l0: [0, 1.5, 0], l1: [0, 1.5, 0]}} dom={<Notification />}>{(f) => <Figure o={TYLER} f={f} h={3.0} x={-0.2} keyId="tyler-phone" seed={44} look={{eye: "wide", brow: "worried", mouth: "o"}} />}</Shot>},
     // 21 the giant 3 / 2 countdown
-    {a: 42.96, b: 46.73, node: <Shot dur={sec(3.77)} set="bed" cam={{p0: [0, 1.6, 8], p1: [0, 1.6, 7], l0: [0, 1.6, 0], l1: [0, 1.6, 0]}} dom={<Countdown />}>{(f) => <Figure o={TYLER} f={f} h={2.4} x={-2.4} z={1.6} keyId="tyler-count" seed={43} look={{eye: 'wide', mouth: 'flat', brow: 'worried'}} />}</Shot>},
+    {a: 42.96, b: 46.73, node: <Shot dur={sec(3.77)} set="bed" cam={{p0: [0, 1.6, 8], p1: [0, 1.6, 7], l0: [0, 1.6, 0], l1: [0, 1.6, 0]}} dom={<Countdown />}>{(f) => <Figure o={TYLER} f={f} h={2.4} x={-0.9} z={1.6} keyId="tyler-count" seed={43} look={{eye: 'wide', mouth: 'flat', brow: 'worried'}} />}</Shot>},
     // 22 SOLD slam, buyer name, Tyler freezes
     {a: 46.73, b: 51.72, node: <Shot dur={sec(4.99)} set="street" cam={{p0: [0, 1.6, 8], p1: [0, 1.6, 7.6], l0: [0, 1.6, 0], l1: [0, 1.6, 0]}} dom={<><Stamp /><NameBadge delay={sec(0.8)} /></>} />},
     // 23 Tyler turns slowly around (the bedroom)
