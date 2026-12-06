@@ -1,0 +1,16 @@
+{
+  "name": "helicopter-series",
+  "private": true,
+  "scripts": {
+    "render:part1": "remotion render src/index.ts Part1 out/part1_clean.mp4 --muted"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@types/react": "^18.3.32",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.548",
+    "typescript": "^7.0.2"
+  }
+}
