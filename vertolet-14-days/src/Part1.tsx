@@ -531,7 +531,7 @@ export const VAd: React.FC = () => {
   const zoom = interpolate(f, [0, 150], [1, 1.04], {extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill style={{background: '#2F5245'}}>
-      <div style={{position: 'absolute', inset: 0, transform: `scale(${zoom})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, color: '#fff'}}>
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${zoom})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', paddingTop: 520, fontFamily: FONT, color: '#fff'}}>
         <div style={{fontSize: 210, fontWeight: 900, letterSpacing: 4}}>БУБА VPN</div>
         <div style={{fontSize: 70, fontWeight: 700, marginTop: 20, color: C.yellow}}>ДО ВЫЛЕТА</div>
       </div>
@@ -686,7 +686,7 @@ export const Subtitle: React.FC<{text: string; isAd?: boolean}> = ({text, isAd})
         textAlign: 'center',
         fontFamily: FONT,
         fontWeight: 900,
-        fontSize: 110,
+        fontSize: 92,
         lineHeight: 1.05,
         opacity: op,
         color: '#FFFFFF',
