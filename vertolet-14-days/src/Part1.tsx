@@ -108,6 +108,9 @@ export const Background: React.FC<{tone?: 'day' | 'dusk' | 'night'; rain?: boole
         <ForestRow y={GROUND - 120} s={1.9} c={C.near} gap={420} drift={d * 1.6} />
         <rect x={0} y={GROUND} width={W} height={H - GROUND} fill={C.ground} />
         <rect x={0} y={GROUND - 6} width={W} height={10} fill="#6F6A50" />
+        {Array.from({length: 26}, (_, i) => (
+          <ellipse key={i} cx={(i * 97) % W} cy={GROUND + 60 + ((i * 53) % 700)} rx={70 + (i % 4) * 22} ry={36 + (i % 3) * 10} fill={i % 2 ? '#4a4634' : '#3d3b2c'} />
+        ))}
       </svg>
       {rain && <Rain />}
     </AbsoluteFill>
@@ -371,7 +374,7 @@ const VHookDays: React.FC = () => {
 const VPortrait: React.FC = () => (
   <Cam>
     <Background />
-    <Denis x={540} y={GROUND} s={1.35} armL={8} armR={-8} talk />
+    <Denis x={540} y={GROUND} s={2.0} armL={8} armR={-8} talk />
     <Badge text="СВЯЗИ НЕТ" bg={C.red} />
   </Cam>
 );
@@ -419,7 +422,7 @@ const VWalk: React.FC = () => {
   return (
     <Cam>
       <Background />
-      <Denis x={x} y={GROUND} s={0.9} armL={walk * 28} armR={-walk * 28} />
+      <Denis x={x} y={GROUND} s={1.6} armL={walk * 28} armR={-walk * 28} />
       <Badge text="СВЯЗИ НЕТ" bg={C.red} />
     </Cam>
   );
@@ -521,29 +524,18 @@ const VNoFood: React.FC = () => (
 );
 
 // a1–a3: вставка «Буба VPN» — телефон сверху, Денис у вертолёта снизу
+// a1–a3: вставка «Буба VPN» на весь экран, медленный зум 100→104%.
+// ВРЕМЕННАЯ ЗАГЛУШКА: баннер public/ads/ не получен. Заменить на <Img src={staticFile('ads/...')}/>.
 export const VAd: React.FC = () => {
   const f = useCurrentFrame();
-  const tog = interpolate(f, [0, 12], [0, 1], {extrapolateRight: 'clamp'});
+  const zoom = interpolate(f, [0, 150], [1, 1.04], {extrapolateRight: 'clamp'});
   return (
-    <Cam>
-      <Background tone="day" />
-      <div style={{position: 'absolute', left: 470, top: 260, width: 440, height: 580, background: '#1d1f22', borderRadius: 56, padding: 22, boxShadow: '0 20px 40px rgba(0,0,0,.35)'}}>
-        <div style={{width: '100%', height: '100%', borderRadius: 40, background: '#f2f4f5', padding: 40, fontFamily: FONT, color: C.ink}}>
-          <div style={{width: 110, height: 110, borderRadius: 28, background: '#3E6656', margin: '0 auto 24px'}} />
-          <div style={{textAlign: 'center', fontWeight: 900, fontSize: 60}}>БУБА VPN</div>
-          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 50, fontSize: 40, fontWeight: 700}}>
-            <span>Защита</span>
-            <div style={{width: 110, height: 60, borderRadius: 30, background: tog > 0.5 ? '#3FA37A' : '#b8bcbd', position: 'relative'}}>
-              <div style={{position: 'absolute', top: 6, left: tog > 0.5 ? 56 : 6, width: 48, height: 48, borderRadius: 24, background: '#fff'}} />
-            </div>
-          </div>
-          <div style={{marginTop: 40, fontSize: 36, color: '#4a4f52'}}>Подключено</div>
-        </div>
+    <AbsoluteFill style={{background: '#2F5245'}}>
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${zoom})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, color: '#fff'}}>
+        <div style={{fontSize: 210, fontWeight: 900, letterSpacing: 4}}>БУБА VPN</div>
+        <div style={{fontSize: 70, fontWeight: 700, marginTop: 20, color: C.yellow}}>ДО ВЫЛЕТА</div>
       </div>
-      <Heli x={790} y={1000} s={0.55} />
-      <Denis x={260} y={GROUND} s={0.95} talk armR={-20} />
-      <Badge text="ДО ВЫЛЕТА" bg={C.yellow} fg={C.ink} />
-    </Cam>
+    </AbsoluteFill>
   );
 };
 
@@ -619,7 +611,7 @@ const VShelter: React.FC = () => {
           <circle key={i} cx={620 + Math.sin((f + i * 20) / 10) * 10} cy={800 - ((f * 2 + i * 60) % 200)} r={14 + i * 4} fill="#fff" opacity={0.25} />
         ))}
       </Svg>
-      <Denis x={540} y={GROUND} s={0.9} shiver={3} talk />
+      <Denis x={540} y={GROUND} s={1.7} shiver={3} talk />
       <Badge text="-5°C" bg={C.yellow} fg={C.ink} />
     </Cam>
   );
@@ -687,18 +679,18 @@ export const Subtitle: React.FC<{text: string; isAd?: boolean}> = ({text, isAd})
     <div
       style={{
         position: 'absolute',
-        left: '7.5%',
-        right: '7.5%',
-        top: Math.round(H * 0.68),
+        left: '7%',
+        right: '7%',
+        top: Math.round(H * 0.66),
         transform: 'translateY(-50%)',
         textAlign: 'center',
         fontFamily: FONT,
         fontWeight: 900,
-        fontSize: text.length > 22 ? 74 : 92,
+        fontSize: 110,
         lineHeight: 1.05,
         opacity: op,
         color: '#FFFFFF',
-        WebkitTextStroke: '4px #000',
+        WebkitTextStroke: '7px #000',
         paintOrder: 'stroke fill',
         textShadow: '0 6px 14px rgba(0,0,0,.55)',
         textTransform: 'uppercase',
